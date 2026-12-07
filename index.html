@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenerife na motorke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel plan for one long riding day, practical and clear
+   IDEA a ferry ticket plus a road-book: the day as one route from sea to Teide and back
+   PICTURE elevation profile of the whole loop, 0 m to 2300 m, stops marked, ferries at both ends
+   COLOUR Atlantic blue ground band, volcanic ink, pumice sand, sunset orange accent
+   TYPE Barlow Condensed for titles and times, Barlow for text
+   LAYOUT title + key figures, full-width profile, then hanging-time schedule; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#14171a,#e9eef2);--mut:light-dark(#5a6670,#9aa8b4);--sea:light-dark(#0b4f8a,#0b3a63);--seaink:#ffffff;--sand:light-dark(#efe4d2,#2a241c);--rock:light-dark(#3b3430,#c9b9a6);--acc:#ff6a2b;--line:light-dark(#dfe3e7,#24313d);--card:light-dark(#f6f8fa,#121e2a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sea);color:var(--seaink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{color:#d6e6f5;font-size:17px;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6em,1fr));gap:10px}
+.figs div{border-top:2px solid rgba(255,255,255,.35);padding-top:6px}
+.figs b{display:block;font:700 clamp(26px,3vw,34px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#d6e6f5}
+.fig{position:relative;height:clamp(260px,34vw,360px);margin-top:26px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:600 13px Barlow,sans-serif;fill:#fff}
+.fig .alt{font-weight:400;fill:#cfe0f0}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}
+.nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:6.6em 44px minmax(0,1fr);gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.sched .t{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched .t small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut)}
+.sched input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
+.sched label{cursor:pointer}
+.sched .n{font-weight:600;font-size:17px}
+.sched .d{color:var(--mut);font-size:15px}
+.sched .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--sand);color:var(--ink);margin-left:6px;white-space:nowrap}
+.sched li.ferry .t{color:var(--sea)}
+:root[data-theme=dark] .sched li.ferry .t{color:#7fb6e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sched li.ferry .t{color:#7fb6e8}}
+.sched li.done .n{text-decoration:line-through;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.side>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.side ul{margin:0;padding-left:18px}
+.side li{margin-bottom:6px}
+.warn{border-left:4px solid var(--acc)!important}
+.sand{background:var(--sand)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px 32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td.nw{white-space:nowrap}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sched li{grid-template-columns:5.2em 34px minmax(0,1fr);gap:0 8px}.sched .t{font-size:19px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Tenerife na motorke v stredu 9. decembra</h1>
+<p>Trajektom o 8:00 z Agaete do Santa Cruz, okruh cez hrebeň TF-24 a národný park Teide, zjazd do La Orotavy a trajektom o 18:00 domov. Predpoveď: jasno, bez dažďa, na Teide okolo 3 až 8 °C a nárazový východný vietor.</p>
+</div>
+<div class="figs">
+<div><b>~150 km</b><span>na Tenerife</span></div>
+<div><b>2 300 m</b><span>najvyšší bod</span></div>
+<div><b>~4 h</b><span>čistá jazda</span></div>
+<div><b>7:46–18:09</b><span>svetlo na Tenerife</span></div>
+</div>
+</div>
+<div class="fig"><svg id="prof" role="img" aria-label="Výškový profil trasy od mora po 2300 m a späť"></svg></div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sekcie">
+<a href="#plan">Časový plán</a><a href="#pocasie">Počasie a more</a><a href="#trajekt">Trajekt</a><a href="#body">Body záujmu</a><a href="#zmeny">Keď niečo nevyjde</a><a href="#vybava">Výbava a tipy</a>
+</nav>
+
+<main>
+<section class="band" id="plan">
+<div class="wrap grid2">
+<div>
+<h2>Časový plán dňa</h2>
+<div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt">0 z 0</span><button id="reset" type="button">Zrušiť odškrtnutia</button></div>
+<ol class="sched" id="sched"></ol>
+<p class="note" style="margin-top:12px">Plán je postavený na oficiálnych časoch Fred. Olsen na stredu 9. 12. 2026: tam o 8:00 (prílet 9:20), späť o 18:00 (prílet 19:20). Odškrtnuté zastávky si pamätá iba váš prehliadač.</p>
+</div>
+<aside class="side">
+<div class="warn">
+<h3>Do prístavu najneskôr 17:15</h3>
+<p>S motorkou buďte pri nalodení aspoň 45 minút pred odchodom. Ak spoj o 18:00 nestihnete, záložný a zároveň posledný ide o 20:00 (prílet 21:20). Lístok si preto kúpte s možnosťou zmeny.</p>
+</div>
+<div>
+<h3>Pred jazdou do hôr natankujte</h3>
+<p>Natankujte v La Laguna alebo v La Esperanze. V národnom parku Teide nie je žiadna pumpa.</p>
+</div>
+<div>
+<h3>Na hrebeni fúka</h3>
+<p>AEMET hlási na Teide mierny východný vietor, občas silný, a v La Laguna nárazy do 55 km/h. Na otvorených úsekoch pri Izañi a Montaña Rajada počítajte s bočným vetrom. Teplo sa obliecť: na Teide bude okolo 3 až 8 °C.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="band sand" id="pocasie">
+<div class="wrap">
+<h2>Počasie, more a cesty v stredu 9. decembra</h2>
+<p>Deň vyzerá na výlet dobre: na celej trase jasno alebo málo oblačno a pravdepodobnosť zrážok 0 %. Pozor si dajte hlavne na vietor v horách, chlad na Teide a vlnenie pri večernej plavbe späť.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Miesto</th><th>Obloha</th><th>Teplota</th><th>Vietor</th><th>Zrážky</th></tr></thead>
+<tbody id="wx"></tbody>
+</table>
+</div>
+<div class="cols" style="margin-top:22px">
+<div><h3>More a trajekt</h3><p>Model Open-Meteo ukazuje uprostred kanála vlny 1,7 až 2,1 m od severovýchodu s periódou okolo 6 sekúnd, k večeru mierne rastúce. Katamarán také more zvládne, ale plavba späť o 18:00 bude hojdavejšia. Ak vám býva zle, vezmite si tabletku proti nevoľnosti pred nalodením.</p></div>
+<div><h3>Výstrahy AEMET</h3><p>Podľa správ z 7. 12. platí na stredu žltá výstraha pre <b>prach (calima) na vrcholoch Gran Canarie</b> s viditeľnosťou okolo 3 km, a výstraha na <b>vlnenie pri pobreží od 18:00</b>. Trasa Las Palmas–Agaete vedie po pobreží, takže prach ju zasiahnuť nemá.</p></div>
+<div><h3>Cesty na Teide</h3><p>AEMET nečaká sneh, nulová izoterma je okolo 3 800 m, a vo vyšších polohách hlási len slabé ranné mrazy. Cesty TF-24 a TF-21 by mali byť otvorené. Na hrebeň prídete až po 11:00, keď je námraza preč. Ráno aj tak pozrite kanály Cabildo de Tenerife.</p></div>
+</div>
+<p class="note" style="margin-top:14px">Zdroje (stav k 7. 12. 2026): predpoveď AEMET pre obce (vydaná 7. 12. o 8:59), horský bulletin AEMET „Predicción para el Teide“ (6. 12., 19:33), model vĺn Open-Meteo Marine, časy trajektov z fredolsen.es, správy eldiario.es o výstrahách. Teplota na Teide je odhad z bulletinu AEMET, ktorý na stredu uvádza „mínimas en ligero descenso“.</p>
+</div>
+</section>
+
+<section class="band" id="trajekt">
+<div class="wrap">
+<h2>Trajekt Gran Canaria ⇄ Tenerife</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Smer</th><th>Odchody v stredu 9. 12.</th><th>Plavba</th><th>Pre nás</th></tr></thead>
+<tbody>
+<tr><td><b>Agaete → Santa Cruz</b></td><td>6:00, <b>8:00</b>, 12:00, 14:00, 16:00, 18:00, 20:00</td><td class="nw">1 h 20 min</td><td>8:00 (Bajamar Express), prílet 9:20</td></tr>
+<tr><td><b>Santa Cruz → Agaete</b></td><td>6:00, 8:00, 12:00, 14:00, 16:00, <b>18:00</b>, 20:00</td><td class="nw">1 h 20 min</td><td>18:00 (Bañaderos Express), prílet 19:20. Záloha 20:00, prílet 21:20</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cols" style="margin-top:20px">
+<div><h3>Pri rezervácii</h3><p>Kúpte si spiatočný lístok Fred. Olsen s vozidlom (<i>vehículo – moto</i>) a majte poruke ŠPZ. Fred. Olsen uvádza zmeny termínu bez poplatku, pri inej tarife sa doplatí len rozdiel. Zákaznícka linka: 922 628 114, denne 8:00–20:00.</p></div>
+<div><h3>Na palube</h3><p>Motorku upevnia popruhmi, vlastná handra na sedadlo sa zíde. Uprostred plavby nebýva signál a palubná Wi-Fi je pomalá. Palubný lístok a offline mapy si preto uložte do telefónu vopred.</p></div>
+<div><h3>Prečo nie skorší spoj o 6:00</h3><p>Získali by ste 2 hodiny a stihli aj lanovku. Z Las Palmas by ste však museli vyraziť o 4:30 po tme a na Teide by ste boli o 9:00 v mraze a pri najsilnejšom vetre. Naviera Armas z Las Palmas ide asi 2,5 h, na jednodňový výlet je pomalá.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band sand" id="body">
+<div class="wrap">
+<h2>Body záujmu podľa úsekov</h2>
+<div class="cols" id="poi"></div>
+<p class="note" style="margin-top:14px"><b>Do plánu sa nezmestia:</b> lanovka na Teide (1,5 až 2 h), Vilaflor, Masca, Garachico, Icod de los Vinos, Puerto de la Cruz a Anaga. Tieto miesta nechajte na ďalší výlet.</p>
+</div>
+</section>
+
+<section class="band" id="zmeny">
+<div class="wrap">
+<h2>Keď niečo nevyjde</h2>
+<div class="cols">
+<div><h3>Meškáte</h3><p>Vynechajte La Orotavu a z El Portillo choďte späť po TF-24 cez La Laguna do Santa Cruz. Ušetríte asi 45 minút. Ak nestihnete 18:00, preložte si lístok na 20:00.</p></div>
+<div><h3>Chcete ísť lanovkou</h3><p>Lístok si rezervujte vopred na čas okolo 12:30. Namiesto obeda v Paradore si dajte rýchlu bagetu a La Orotavu vynechajte.</p></div>
+<div><h3>Teide je zavreté</h3><p>Choďte do pohoria Anaga: Cruz del Carmen, Pico del Inglés, Taganana a Roque de las Bodegas. Je to asi 100 km blízko prístavu, takže návrat stihnete pohodlne.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band sand" id="vybava">
+<div class="wrap cols">
+<div><h3>Doklady</h3><ul><li>Vodičský a technický preukaz</li><li>Poistenie (na Kanárskych ostrovoch platí ako v celom Španielsku)</li><li>Spiatočná rezervácia trajektu s motorkou</li><li>Rezervácia lanovky, ak pôjdete</li></ul></div>
+<div><h3>Oblečenie</h3><ul><li>Teplá vrstva a zimné rukavice na Teide</li><li>Nepremokavá vrstva na hmlu pri La Esperanze</li><li>Opaľovací krém, v horách silno svieti slnko</li></ul></div>
+<div><h3>Na ceste</h3><ul><li>Offline mapy Tenerife v telefóne</li><li>Na hrebeni a v parku jazdí veľa cyklistov a autobusov</li><li>Slnko zapadá o 18:09, cesta z Agaete domov je po tme</li></ul></div>
+</div>
+</section>
+</main>
+<footer>Stav k pondelku 7. 12. 2026. Časy jazdy, vzdialenosti a výšky sú približné. Predpoveď sa môže zmeniť, ráno v deň cesty si overte AEMET, stav ciest u Cabildo de Tenerife a prípadné zmeny u Fred. Olsen. Údaje o počasí: © AEMET.</footer>
+
+<script>
+{
+const S=[
+{t:"6:30",n:"Odjazd z Las Palmas do Agaete",d:"Asi 40 km po GC-2, ešte za tmy (svitá o 7:42).",f:1},
+{t:"7:15",e:"8:00",n:"Prístav Agaete, nalodenie",d:"Trajekt o 8:00, Bajamar Express. Buďte tu 45 minút pred odchodom.",f:1},
+{t:"9:20",n:"Vylodenie v Santa Cruz de Tenerife",d:"Rýchla fotka pri budove Auditorio a hor sa.",f:1},
+{t:"9:50",e:"10:30",n:"La Laguna",d:"Raňajky, krátka prechádzka centrom, natankovať. Ráno 14 °C.",g:"tankovať"},
+{t:"11:05",n:"Mirador de Ortuño",d:"Výhľad na Teide nad borovicovým lesom, asi 10 minút.",g:"TF-24"},
+{t:"11:15",n:"Mirador de Chipeque",d:"Často ste tu nad oblakmi, asi 10 minút.",g:"TF-24"},
+{t:"11:45",n:"Observatorio Izaña a Mirador de Montaña Rajada",d:"Najveternejší úsek, pozor na bočné nárazy. Kupoly odfotíte z cesty.",g:"vietor"},
+{t:"12:10",n:"El Portillo a Minas de San José",d:"Križovatka ciest a svetlá pemza ako mesačná krajina.",g:"park"},
+{t:"12:45",n:"Roques de García",d:"Najznámejšie skaly ostrova, krátky okruh pešo, asi 30 minút.",g:"park"},
+{t:"13:15",e:"14:15",n:"Obed v Parador de Las Cañadas",d:"Je hneď vedľa skál. Na obed tu bude okolo 8 °C, sadnite si dnu.",g:"park"},
+{t:"14:15",n:"Mirador La Ruleta a Llano de Ucanca",d:"Lávová planina s Teide v pozadí, asi 10 minút.",g:"park"},
+{t:"14:25",e:"15:35",n:"Späť na El Portillo a zjazd po TF-21",d:"Cez Aguamansu do La Orotavy, cestou jedna krátka fotozastávka.",g:"TF-21"},
+{t:"15:35",e:"16:10",n:"La Orotava",d:"Casa de los Balcones a staré mesto. Ak meškáte, vynechajte."},
+{t:"16:15",n:"Mirador de Humboldt",d:"Výhľad na celé údolie Orotava až k moru, asi 10 minút."},
+{t:"16:30",e:"17:15",n:"TF-5 do Santa Cruz",d:"Asi 40 km po diaľnici, približne 45 minút."},
+{t:"17:15",e:"18:00",n:"Prístav Santa Cruz, nalodenie",d:"Trajekt o 18:00, Bañaderos Express, prílet do Agaete 19:20. Záloha o 20:00.",f:1},
+{t:"20:00",n:"Doma v Las Palmas",d:"Z Agaete po GC-2 po tme, asi 40 minút.",f:1}
+];
+const P=[
+{h:"Santa Cruz a La Laguna",i:["Plaza de España pri prístave","Auditorio de Tenerife","Historické centrum La Laguna (UNESCO) s katedrálou a kostolom Iglesia de la Concepción"]},
+{h:"Hrebeň TF-24",i:["La Esperanza a miestny bocadillo de pata","Mirador de Ortuño","Mirador de Chipeque","Mirador de La Crucita, ak zostane čas","Observatorio del Teide (Izaña)","Mirador de Montaña Rajada"]},
+{h:"Národný park Teide",i:["El Portillo, návštevnícke centrum","Minas de San José","Teleférico del Teide, voliteľné","Roques de García a Roque Cinchado","Parador de Las Cañadas","Mirador La Ruleta a Llano de Ucanca"]},
+{h:"Zjazd do La Orotavy",i:["Margarita de Piedra, ak zostane čas","Lávové polia a borovice pod El Portillo","Aguamansa","La Orotava a Casa de los Balcones","Mirador de Humboldt"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem("tf-done")||"{}")}catch(e){}
+const ol=document.getElementById("sched");
+ol.innerHTML=S.map((s,i)=>`<li class="${s.f?"ferry":""}${done[i]?" done":""}" data-i="${i}"><div class="t">${esc(s.t)}${s.e?`<small>do ${esc(s.e)}</small>`:""}</div><input type="checkbox" id="st${i}" ${done[i]?"checked":""} aria-label="Hotovo: ${esc(s.n)}"><label for="st${i}"><span class="n">${esc(s.n)}</span>${s.g?`<span class="tag">${esc(s.g)}</span>`:""}<br><span class="d">${esc(s.d)}</span></label></li>`).join("");
+const upd=()=>{const n=Object.values(done).filter(Boolean).length;document.getElementById("pb").style.width=(n/S.length*100)+"%";document.getElementById("pt").textContent=n+" z "+S.length};
+const save=()=>{try{localStorage.setItem("tf-done",JSON.stringify(done))}catch(e){}};
+ol.addEventListener("change",e=>{const li=e.target.closest("li");const i=li.dataset.i;done[i]=e.target.checked;li.classList.toggle("done",e.target.checked);save();upd()});
+document.getElementById("reset").addEventListener("click",()=>{done={};save();ol.querySelectorAll("input").forEach(c=>{c.checked=false});ol.querySelectorAll("li").forEach(l=>l.classList.remove("done"));upd()});
+upd();
+
+const WX=[
+["Las Palmas","málo oblačno, poobede jasno","19–24 °C","SV 10–15 km/h","0 %"],
+["Agaete (prístav)","málo oblačno, poobede jasno","19–24 °C","SV 25 km/h, nárazy 45","0 %"],
+["Santa Cruz (prístav)","málo oblačno","19–23 °C","V–SV 20–25 km/h, nárazy 45","0 %"],
+["La Laguna, 550 m","málo oblačno","14–20 °C","V 20 km/h, nárazy 55","0 %"],
+["Teide a Las Cañadas, 2 150–2 370 m","jasno","~3–8 °C, pocitovo 0–5 °C","východný, mierny až občas silný","0 %"],
+["La Orotava, 350 m","málo oblačno","13–22 °C","V 10 km/h","0 %"]
+];
+document.getElementById("wx").innerHTML=WX.map(r=>`<tr>${r.map((c,i)=>i?`<td${i===2?' class="nw"':''}>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join("")}</tr>`).join("");
+document.getElementById("poi").innerHTML=P.map(p=>`<div><h3>${esc(p.h)}</h3><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+const R=[
+{k:0,a:0,n:"Santa Cruz",s:"Santa Cruz",m:1,ft:1},
+{k:10,a:550,n:"La Laguna",s:"Laguna",m:1},
+{k:30,a:1500,n:"Ortuño",s:""},
+{k:37,a:1750,n:"Chipeque",s:"",m:1},
+{k:47,a:2250,n:"Izaña",s:"Izaña",m:1},
+{k:55,a:2050,n:"El Portillo",s:""},
+{k:62,a:2300,n:"Minas de San José",s:""},
+{k:70,a:2150,n:"Roques de García",s:"Roques",m:1},
+{k:74,a:2100,n:"Ucanca",s:""},
+{k:90,a:2050,n:"El Portillo",s:"",m:0},
+{k:105,a:1050,n:"Aguamansa",s:""},
+{k:120,a:350,n:"La Orotava",s:"Orotava",m:1},
+{k:124,a:420,n:"Humboldt",s:""},
+{k:150,a:0,n:"Santa Cruz",s:"Santa Cruz",m:1,ft:1}
+];
+const svg=document.getElementById("prof");
+const draw=()=>{
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const sm=W<520,L=sm?8:60,Rr=sm?8:20,T=48,B=34;
+const x=k=>L+k/150*(W-L-Rr),y=a=>H-B-a/2400*(H-T-B);
+let pts=R.map(p=>[x(p.k),y(p.a)]);
+let d=`M${pts[0][0]},${pts[0][1]}`;
+for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+const area=d+` L${x(150)},${H-B} L${x(0)},${H-B} Z`;
+let g="";
+g+=`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d9c2"/><stop offset="1" stop-color="#8a6f55"/></linearGradient></defs>`;
+if(!sm)[0,1000,2000].forEach(a=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(a)}" y2="${y(a)}" stroke="rgba(255,255,255,.18)"/><text class="alt" x="${L-6}" y="${y(a)+4}" text-anchor="end">${a?a.toLocaleString("sk-SK")+" m":"0 m"}</text>`});
+if(!sm)g+=`<text class="alt" x="${L-6}" y="${T-14}" text-anchor="end">výška</text>`;
+g+=`<rect x="0" y="${H-B}" width="${W}" height="${B}" fill="rgba(255,255,255,.08)"/>`;
+g+=`<path d="${area}" fill="url(#gm)" opacity=".95"/>`;
+g+=`<path d="${d}" fill="none" stroke="#ff6a2b" stroke-width="3" stroke-linecap="round"/>`;
+const show=R.filter(p=>sm?p.m&&p.s:p.m);
+show.forEach((p,i)=>{const px=x(p.k),py=y(p.a);const lab=sm?p.s:p.n;const up=py-12;
+const anchor=p.k===0?"start":p.k===150?"end":"middle";
+g+=`<circle cx="${px}" cy="${py}" r="5" fill="#fff" stroke="#ff6a2b" stroke-width="2.5"/>`;
+if(!p.ft)g+=`<text x="${px}" y="${up}" text-anchor="${anchor}" style="paint-order:stroke;stroke:rgba(11,79,138,.85);stroke-width:4px">${esc(lab)}</text>`;
+if(!sm&&!p.ft&&p.a>0)g+=`<text class="alt" x="${px}" y="${up-16}" text-anchor="${anchor}" style="paint-order:stroke;stroke:rgba(11,79,138,.85);stroke-width:4px">${p.a.toLocaleString("sk-SK")} m</text>`;
+});
+const fx1=x(0),fx2=x(150),fy=H-B+20;
+g+=`<text x="${fx1}" y="${fy}" text-anchor="start">⛴ 9:20 z Agaete</text>`;
+g+=`<text x="${fx2}" y="${fy}" text-anchor="end">⛴ 18:00 späť</text>`;
+if(!sm){[[30,"TF-24 hrebeň"],[95,"TF-21 zjazd"],[137,"TF-5"]].forEach(([k,t])=>{const p=R.reduce((a,b)=>Math.abs(b.k-k)<Math.abs(a.k-k)?b:a);g+=`<text class="alt" x="${x(k)}" y="${H-B-8}" text-anchor="middle">${t}</text>`})}
+svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body>
+</html>
