@@ -71,6 +71,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mut)}
 td.nw{white-space:nowrap}
+.gh{margin:26px 0 12px}
+.gh:first-child{margin-top:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.gal figure{margin:0;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
+.gal figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.gal figcaption b{font-size:17px}
+.gal figcaption span{font-size:15px;color:var(--mut);flex:1}
+.gal .cr{font-size:13px;color:var(--mut);text-decoration:none;margin-top:6px}
+.gal .cr:hover{text-decoration:underline}
 .note{font-size:14px;color:var(--mut)}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:860px){.hero .top,.grid2{grid-template-columns:minmax(0,1fr)}}
@@ -170,8 +180,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band sand" id="body">
 <div class="wrap">
 <h2>Body záujmu podľa úsekov</h2>
-<div class="cols" id="poi"></div>
-<p class="note" style="margin-top:14px"><b>Do plánu sa nezmestia:</b> lanovka na Teide (1,5 až 2 h), Vilaflor, Masca, Garachico, Icod de los Vinos, Puerto de la Cruz a Anaga. Tieto miesta nechajte na ďalší výlet.</p>
+<div id="poi"></div>
+<p class="note" style="margin-top:18px">Fotky pochádzajú z Wikimedia Commons, autor a licencia sú uvedené pod každou z nich (kliknutím otvoríte originál). <b>Do plánu sa nezmestia:</b> lanovka na Teide (1,5 až 2 h), Vilaflor, Masca, Garachico, Icod de los Vinos, Puerto de la Cruz a Anaga. Tieto miesta nechajte na ďalší výlet.</p>
 </div>
 </section>
 
@@ -217,12 +227,7 @@ const S=[
 {t:"17:15",e:"18:00",n:"Prístav Santa Cruz, nalodenie",d:"Trajekt o 18:00, Bañaderos Express, prílet do Agaete 19:20. Záloha o 20:00.",f:1},
 {t:"20:00",n:"Doma v Las Palmas",d:"Z Agaete po GC-2 po tme, asi 40 minút.",f:1}
 ];
-const P=[
-{h:"Santa Cruz a La Laguna",i:["Plaza de España pri prístave","Auditorio de Tenerife","Historické centrum La Laguna (UNESCO) s katedrálou a kostolom Iglesia de la Concepción"]},
-{h:"Hrebeň TF-24",i:["La Esperanza a miestny bocadillo de pata","Mirador de Ortuño","Mirador de Chipeque","Mirador de La Crucita, ak zostane čas","Observatorio del Teide (Izaña)","Mirador de Montaña Rajada"]},
-{h:"Národný park Teide",i:["El Portillo, návštevnícke centrum","Minas de San José","Teleférico del Teide, voliteľné","Roques de García a Roque Cinchado","Parador de Las Cañadas","Mirador La Ruleta a Llano de Ucanca"]},
-{h:"Zjazd do La Orotavy",i:["Margarita de Piedra, ak zostane čas","Lávové polia a borovice pod El Portillo","Aguamansa","La Orotava a Casa de los Balcones","Mirador de Humboldt"]}
-];
+const P=[{"h": "Santa Cruz a La Laguna", "i": [{"k": "plaza", "n": "Plaza de España", "d": "Hlavné námestie hneď pri prístave, s veľkým jazierkom.", "a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Santa_Cruz_de_Tenerife,_Espa%C3%B1a,_2012-12-15,_DD_02.jpg"}, {"k": "auditorio", "n": "Auditorio de Tenerife", "d": "Biela koncertná sála v tvare vlny od Santiaga Calatravu, pár minút od prístavu.", "a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Auditorio_de_Tenerife,_Santa_Cruz_de_Tenerife,_Espa%C3%B1a,_2012-12-15,_DD_02.jpg"}, {"k": "laguna", "n": "La Laguna", "d": "Historické centrum zapísané v UNESCO, farebné koloniálne domy a pešie uličky.", "a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Edificio_en_calle_San_Agust%C3%ADn_6,_San_Crist%C3%B3bal_de_La_Laguna,_Tenerife,_Espa%C3%B1a,_2012-12-15,_DD_01.jpg"}]}, {"h": "Hrebeň TF-24", "i": [{"k": "esperanza", "n": "Les pri La Esperanze", "d": "Začiatok cesty TF-24, kľukatá cesta hustým borovicovým lesom.", "a": "Falk2", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:J00_571_Carretera_de_la_Esperanza.jpg"}, {"k": "ortuno", "n": "Mirador de Ortuño", "d": "Prvá zastávka na hrebeni, výhľad na Teide ponad les.", "a": "Falk2", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:J00_572_Mirador_de_Ortu%C3%B1o.jpg"}, {"k": "chipeque", "n": "Mirador de Chipeque", "d": "Vyhliadka, z ktorej často vidíte more oblakov pod sebou.", "a": "Flocci Nivis", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:20250704_Mirador_de_Chipeque_02.jpg"}, {"k": "izana", "n": "Observatorio del Teide (Izaña)", "d": "Biele kupoly astronomických observatórií vo výške okolo 2 400 m.", "a": "Hubiug", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Teide_Observatory.jpg"}, {"k": "rajada", "n": "Montaña Rajada", "d": "Prvý pohľad do kaldery Las Cañadas a na lávové polia.", "a": "Chmee2", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Montana_Rajada_in_Las_Canadas_caldera_on_Tenerife_in_2014_(17).JPG"}]}, {"h": "Národný park Teide", "i": [{"k": "portillo", "n": "El Portillo", "d": "Návštevnícke centrum parku a križovatka ciest TF-24 a TF-21.", "a": "Gerd Eichmann", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Teneriffa-El_Portillo-04-Teide-2015-gje.jpg"}, {"k": "minas", "n": "Minas de San José", "d": "Svetlá pemza a tmavé lávové kamene, krajina ako na Mesiaci.", "a": "Flocci Nivis", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:20250708_Minas_de_San_Jos%C3%A9_05.jpg"}, {"k": "teleferico", "n": "Teleférico del Teide", "d": "Lanovka do výšky 3 555 m. Voliteľné, treba rezervovať vopred.", "a": "H. Zell", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tel%C3%A9ferico_del_Teide_01.jpg"}, {"k": "roques", "n": "Roques de García", "d": "Skalná veža Roque Cinchado pred Teide, najznámejší záber ostrova.", "a": "Thomas Wolf", "l": "CC BY-SA 3.0 de", "u": "https://commons.wikimedia.org/wiki/File:Roque_Cinchado_mit_Teide_(Zuschnitt).jpg"}, {"k": "parador", "n": "Parador de Las Cañadas", "d": "Horský hotel s reštauráciou, miesto na obed hneď pri skalách.", "a": "Lmbuga (Luis Miguel Bugallo Sánchez)", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Parador_de_Las_Ca%C3%B1adas_del_Teide_y_Ermita_de_Nuestra_Se%C3%B1ora_de_las_Nieves.Tenerife._Illas_Canarias_eue-22.jpg"}, {"k": "ucanca", "n": "Llano de Ucanca", "d": "Rovná planina v kaldere s vrcholom Teide nad ňou.", "a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Llano_de_Ucanca,_Parque_Nacional_del_Teide,_Tenerife,_Espa%C3%B1a,_2012-12-16,_DD_06.jpg"}]}, {"h": "Zjazd do La Orotavy", "i": [{"k": "margarita", "n": "Margarita de Piedra", "d": "Skalný útvar v tvare kvetu pri TF-21. Ak zostane čas.", "a": "Falk2", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tf3.35_Margarita_de_Piedra.jpg"}, {"k": "aguamansa", "n": "Aguamansa", "d": "Lesy a skaly Los Órganos nad údolím Orotava, cestou dole.", "a": "Falk2", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:J00_866_Aguamansa,_Los_%C3%93rganos.jpg"}, {"k": "orotava", "n": "La Orotava, Casa de los Balcones", "d": "Dom s drevenými balkónmi zo 17. storočia v starom meste.", "a": "Axel Cotón Gutiérrez", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Casa_de_los_Balcones_(La_Orotava)_(Tenerife)_02.jpg"}, {"k": "humboldt", "n": "Mirador de Humboldt", "d": "Výhľad na celé údolie Orotava až k Puerto de la Cruz a moru.", "a": "Falk2", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:J00_549_Valle_de_la_Orotava,_Puerto_Cruz.jpg"}]}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem("tf-done")||"{}")}catch(e){}
 const ol=document.getElementById("sched");
@@ -242,7 +247,7 @@ const WX=[
 ["La Orotava, 350 m","málo oblačno","13–22 °C","V 10 km/h","0 %"]
 ];
 document.getElementById("wx").innerHTML=WX.map(r=>`<tr>${r.map((c,i)=>i?`<td${i===2?' class="nw"':''}>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join("")}</tr>`).join("");
-document.getElementById("poi").innerHTML=P.map(p=>`<div><h3>${esc(p.h)}</h3><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+document.getElementById("poi").innerHTML=P.map(p=>`<h3 class="gh">${esc(p.h)}</h3><div class="gal">${p.i.map(x=>`<figure><img src="img/${esc(x.k)}.jpg" alt="${esc(x.n)}" loading="lazy" width="900" height="600"><figcaption><b>${esc(x.n)}</b><span>${esc(x.d)}</span><a class="cr" href="${esc(x.u)}" target="_blank" rel="noopener">Foto: ${esc(x.a)}, ${esc(x.l)}</a></figcaption></figure>`).join("")}</div>`).join("");
 
 const R=[
 {k:0,a:0,n:"Santa Cruz",s:"Santa Cruz",m:1,ft:1},

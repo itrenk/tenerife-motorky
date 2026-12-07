@@ -11,3 +11,5 @@ Jednodňový motorkový výlet z Las Palmas (Gran Canaria) na Tenerife a späť 
 Nájdete tam časový rozpis, počasie, stav mora a body záujmu. Zdrojový kód stránky je v súbore [`index.html`](index.html).
 
 Stav k 7. 12. 2026. Predpoveď počasia © AEMET. V deň cesty si overte AEMET, stav ciest u Cabildo de Tenerife a časy u Fred. Olsen.
+
+Fotky v zložke `img/` pochádzajú z Wikimedia Commons pod licenciami CC BY a CC BY-SA. Autor, licencia a odkaz na originál sú uvedené pri každej fotke na stránke.
