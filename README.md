@@ -6,6 +6,8 @@ Jednodňový motorkový výlet z Las Palmas (Gran Canaria) na Tenerife a späť 
 - **Trajekt späť:** Santa Cruz 18:00 → Agaete 19:20 (záloha 20:00)
 - **Trasa (~150 km):** Santa Cruz → La Laguna → TF-24 → Národný park Teide → TF-21 → La Orotava → TF-5 → Santa Cruz
 
-Celý plán s časovým rozpisom, počasím, stavom mora a bodmi záujmu je v súbore [`index.html`](index.html). Otvorte ho v prehliadači.
+**Stránka s celým plánom:** https://itrenk.github.io/tenerife-motorky/
+
+Nájdete tam časový rozpis, počasie, stav mora a body záujmu. Zdrojový kód stránky je v súbore [`index.html`](index.html).
 
 Stav k 7. 12. 2026. Predpoveď počasia © AEMET. V deň cesty si overte AEMET, stav ciest u Cabildo de Tenerife a časy u Fred. Olsen.
